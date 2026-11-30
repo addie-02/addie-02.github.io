@@ -197,7 +197,7 @@ As with $e^{kx}$, each is the base derivative (of $\sin x$, $\cos x$, $\tan x$) 
 ## 6. Worked examples
 
 <div class="example-box" markdown="1">
-  <span class="box-title">Example 1.7</span>
+  <span class="box-title">Example 1.10</span>
   Let $f(x) = x^3$. By \eqref{eq:power-rule}, $f'(x) = 3x^2$.
 
   <details class="dropdown-box">
@@ -212,7 +212,7 @@ As with $e^{kx}$, each is the base derivative (of $\sin x$, $\cos x$, $\tan x$) 
 </div>
 
 <div class="example-box" markdown="1">
-  <span class="box-title">Example 1.8</span>
+  <span class="box-title">Example 1.11</span>
   Let $f(x) = x^2 \sin x$. By the product rule \eqref{eq:product-rule},
 
   $$
@@ -226,7 +226,7 @@ As with $e^{kx}$, each is the base derivative (of $\sin x$, $\cos x$, $\tan x$) 
 </div>
 
 <div class="example-box" markdown="1">
-  <span class="box-title">Example 1.9</span>
+  <span class="box-title">Example 1.12</span>
   Let $f(x) = \sin(x^2)$. By the chain rule \eqref{eq:chain-rule} with outer function $\sin(\cdot)$ and inner function $x^2$,
 
   $$

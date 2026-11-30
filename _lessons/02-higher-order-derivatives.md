@@ -54,7 +54,7 @@ $$
 \frac{d^n}{dx^n}\left[x^m\right] = \frac{m!}{(m-n)!}\,x^{m-n}, \quad n \leq m,
 $$
 
-and $\dfrac{d^n}{dx^n}\left[x^m\right] = 0$ for $n > m$ (any integer $m$).
+and $\dfrac{d^n}{dx^n}\left[x^m\right] = 0$ for $n > m$ (for non-negative integers $m$).
 </div>
 
 <div class="theorem-box" markdown="1">
@@ -90,7 +90,7 @@ so $\dfrac{d^n}{dx^n}[\sin x]$ depends only on $n \bmod 4$.
 
 <details class="dropdown-box" markdown="1">
 <summary>Worked case: 10th derivative of sin(x)</summary>
-$10 \bmod 4 = 2$, matching the second entry in the cycle, so $\dfrac{d^{10}}{dx^{10}}[\sin x] = -\sin x$.
+$10 \bmod 4 = 2$, so the 10th derivative matches the 2nd derivative in the cycle, so $\dfrac{d^{10}}{dx^{10}}[\sin x] = -\sin x$.
 </details>
 </div>
 
