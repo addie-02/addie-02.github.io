@@ -191,7 +191,7 @@ details.dropdown-box[open] summary {
 .ig-post {
   position: relative;
   display: block;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;  /* Instagram's portrait post shape; reels/squares are cropped to fit */
   overflow: hidden;
   border-radius: 10px;
   background: rgba(128, 128, 128, 0.12);
@@ -200,6 +200,7 @@ details.dropdown-box[open] summary {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
     transition: transform 0.3s ease-in-out;
   }
