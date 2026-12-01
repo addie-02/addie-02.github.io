@@ -11,9 +11,17 @@ Instagram or any third-party widget.
 Usage:
   IG_TOKEN=... python fetch_instagram.py --account behindtheresearch [--count 12]
 
-Uses the official "Instagram API with Instagram Login" (Business/Creator
-accounts). If IG_TOKEN is empty the account is skipped with a warning, so
-accounts can be set up one at a time.
+Works with either kind of token from Meta's App Dashboard (Business/Creator
+accounts only):
+  * "API setup with Instagram login" tokens (start with "IG") use
+    graph.instagram.com/me/media.
+  * "API setup with Unified login" system-user tokens (start with "EAA") use
+    graph.facebook.com: the Instagram account whose username matches
+    --account is looked up in /me/assigned_instagram_accounts, then its
+    /{ig-user-id}/media is read. One such token can serve several accounts.
+
+If IG_TOKEN is empty the account is skipped with a warning, so accounts can be
+set up one at a time.
 """
 
 import argparse
@@ -28,8 +36,9 @@ from pathlib import Path
 
 from PIL import Image
 
-API_VERSION = "v23.0"
-API_ROOT = f"https://graph.instagram.com/{API_VERSION}"
+API_VERSION = "v27.0"
+INSTAGRAM_ROOT = f"https://graph.instagram.com/{API_VERSION}"
+FACEBOOK_ROOT = f"https://graph.facebook.com/{API_VERSION}"
 FIELDS = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp"
 IMAGE_WIDTH = 640
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -47,6 +56,23 @@ def api_get(url: str) -> dict:
         except Exception:
             msg = f"HTTP {err.code}"
         sys.exit(f"Instagram API error: {msg}")
+
+
+def fetch_media(token: str, account: str, count: int) -> list:
+    media_query = urllib.parse.urlencode({"fields": FIELDS, "limit": count, "access_token": token})
+
+    if token.startswith("IG"):  # Instagram-login token: /me is the Instagram account
+        return api_get(f"{INSTAGRAM_ROOT}/me/media?{media_query}").get("data", [])
+
+    # Unified-login (Facebook) token: /me is a system user; find the IG account by username.
+    query = urllib.parse.urlencode({"fields": "id,username", "access_token": token})
+    accounts = api_get(f"{FACEBOOK_ROOT}/me/assigned_instagram_accounts?{query}").get("data", [])
+    match = next((a for a in accounts if a.get("username", "").lower() == account.lower()), None)
+    if not match:
+        names = ", ".join("@" + a.get("username", "?") for a in accounts) or "none"
+        sys.exit(f"This token can't see @{account} (accounts it can see: {names}). "
+                 "Assign the account to the token's configuration in the App Dashboard.")
+    return api_get(f"{FACEBOOK_ROOT}/{match['id']}/media?{media_query}").get("data", [])
 
 
 def download_resized(url: str, dest: Path) -> bool:
@@ -75,8 +101,7 @@ def main() -> None:
         print(f"::warning::No token set for {args.account}; skipping.")
         return
 
-    query = urllib.parse.urlencode({"fields": FIELDS, "limit": args.count, "access_token": token})
-    media = api_get(f"{API_ROOT}/me/media?{query}").get("data", [])
+    media = fetch_media(token, args.account, args.count)
 
     data_file = REPO_ROOT / "_data" / "instagram" / f"{args.account}.json"
     image_dir = REPO_ROOT / "images" / "instagram" / args.account

@@ -1,6 +1,7 @@
-# Instagram access tokens expire after 60 days. This renews each one weekly
-# and saves the new token back into the repository secret, so the feed keeps
-# working indefinitely. Setup guide: INSTAGRAM_SETUP.md
+# "Instagram login" access tokens expire after 60 days. This renews each one
+# weekly and saves the new token back into the repository secret, so the feed
+# keeps working indefinitely. "Unified login" tokens set to never expire are
+# skipped. Setup guide: INSTAGRAM_SETUP.md
 name: Refresh Instagram tokens
 
 on:
@@ -29,6 +30,13 @@ jobs:
             echo "::warning::$SECRET_NAME is not set; skipping."
             exit 0
           fi
+          # Only "Instagram login" tokens (prefix IG) expire after 60 days and can be
+          # refreshed here. "Unified login" system-user tokens are set to never
+          # expire when created, so there is nothing to do.
+          case "$OLD_TOKEN" in
+            IG*) ;;
+            *) echo "$SECRET_NAME is a Unified-login token; no refresh needed."; exit 0 ;;
+          esac
           if [ -z "$GH_TOKEN" ]; then
             echo "::error::SECRETS_ADMIN_PAT is not set, so the new token can't be saved."
             exit 1

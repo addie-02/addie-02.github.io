@@ -45,16 +45,48 @@ is needed, because it only reads your own accounts.
    <https://www.instagram.com/accounts/manage_access/> → **Tester invites** → **Accept**.
    (Log out and repeat for the other account.)
 
-## Step 4 – Generate an access token for each account
+## Step 4 – Generate an access token
 
-1. In the app dashboard: **Use cases** → **Customize** next to
-   *Manage messaging & content on Instagram* → **API setup with Instagram login**.
+In the app dashboard: **Use cases** → **Customize** next to
+*Manage messaging & content on Instagram*. The left-hand menu shows one of two setups,
+depending on how Meta created your app. Follow whichever matches; the workflows accept
+either kind of token.
+
+### 4A – You see "API setup with Unified login" (most new apps)
+
+1. Click **API setup with Unified login**.
+2. Under **Configure your app**, click **Create new configuration**:
+   - Name: e.g. `website-feed`.
+   - Token expiration: choose **Never** (if offered).
+   - Permissions: click **Edit permissions** and keep only **instagram_basic** (read profile
+     and media). Untick messaging, comments, content publishing and ads – the website only
+     reads posts, and a narrower token is safer if it ever leaks.
+   - If asked for assets/accounts, select **both** Instagram accounts.
+   - Click **Use this configuration**.
+3. If it asks for a **Redirect URL**, enter `https://addie-02.github.io/` and **Save**.
+   Nothing is ever sent there for this feed; Meta just requires a value. You can ignore
+   the **Webhooks** section – the feed doesn't use it.
+4. Under **Generate access tokens**, click **Add account**, log in as `behindtheresearch`,
+   approve, then click **Generate token**. **Copy it straight away – Meta only shows it
+   once.** It starts with `EAA`.
+5. Repeat for `phdyourway`. (If one token already lists both accounts, you can use the
+   same token for both secrets in Step 5.)
+
+You can **skip Step 6** with these tokens: they don't expire, so they never need refreshing.
+If the configuration didn't offer "Never", note the expiry date and generate a new token
+before then.
+
+### 4B – You see "API setup with Instagram login"
+
+1. Click **API setup with Instagram login**.
 2. Under **Generate access tokens**, click **Add account**, log in as `behindtheresearch`,
    and approve.
-3. Click **Generate token** next to that account and copy the token.
+3. Click **Generate token** next to that account and copy the token (it starts with `IG`).
    Keep it private – it gives read access to the account.
 4. Repeat for `phdyourway` (log out of Instagram in the browser first if it signs you
    straight back into the first account).
+
+These tokens expire after 60 days, so **do Step 6** so they renew automatically.
 
 ## Step 5 – Store the tokens in GitHub
 
@@ -68,9 +100,9 @@ On GitHub, open the repository **addie-02/addie-02.github.io** → **Settings** 
 
 Names must match exactly (capitals and underscores).
 
-## Step 6 – Let the refresh workflow update the tokens
+## Step 6 – Let the refresh workflow update the tokens (Instagram-login tokens only)
 
-GitHub's built-in workflow token isn't allowed to change secrets, so the weekly refresh
+Skip this step if you used **4A** (Unified login). For **4B** tokens: GitHub's built-in workflow token isn't allowed to change secrets, so the weekly refresh
 needs a personal access token limited to this one repository:
 
 1. GitHub → your profile picture → **Settings** → **Developer settings** →
@@ -90,8 +122,9 @@ needs a personal access token limited to this one repository:
 3. Select **Sync Instagram feeds** → **Run workflow** → **Run workflow**.
 4. After about a minute it should go green, and a commit called **Update Instagram feeds**
    appears. GitHub Pages republishes the site a few minutes later.
-5. The next day (tokens must be at least 24 hours old), run **Refresh Instagram tokens** once
-   by hand to check it works. After that both workflows run on their own.
+5. **4B tokens only:** the next day (tokens must be at least 24 hours old), run
+   **Refresh Instagram tokens** once by hand to check it works. (With 4A tokens it just
+   reports "no refresh needed".) After that both workflows run on their own.
 
 Because the sync workflow commits to the repo, run `git pull` before you start editing
 locally, so your copy has the latest feed.
@@ -105,6 +138,8 @@ Open the failed run in the **Actions** tab and look at the red step.
 | Message | What to do |
 | --- | --- |
 | `No token set for … skipping` | That secret is missing or misnamed (Step 5). |
+| `This token can't see @… (accounts it can see: …)` | 4A token: edit the configuration to include that Instagram account, generate a new token, and update the secret. |
+| `10 OAuthException` / permission errors | The token lacks **instagram_basic** – edit the configuration's permissions and generate a new token. |
 | `190 OAuthException … expired` / `Session has expired` | The token lapsed (e.g. refresh never ran). Generate a new one (Step 4) and replace the secret. |
 | `API access blocked` / checkpoint errors | Instagram wants a security check. Log in to that account in the app, complete any prompts, then re-run. |
 | `SECRETS_ADMIN_PAT is not set` / `HTTP 403` from `gh secret set` | Create or renew the personal access token (Step 6). |
