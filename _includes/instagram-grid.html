@@ -1,0 +1,29 @@
+{% comment %}
+  Grid of recent Instagram posts, from _data/instagram/<account>.json
+  (written daily by .github/workflows/instagram-sync.yml).
+
+  Usage: {% include instagram-grid.html account="behindtheresearch" limit=9 %}
+{% endcomment %}
+{% assign ig_posts = site.data.instagram[include.account] %}
+{% assign ig_limit = include.limit | default: 9 %}
+{% assign ig_profile = "https://www.instagram.com/" | append: include.account | append: "/" %}
+{% capture ig_nl %}
+{% endcapture %}
+
+{% if ig_posts and ig_posts.size > 0 %}
+<div class="ig-grid">
+  {% for post in ig_posts limit: ig_limit %}
+    {% assign caption = post.caption | replace: ig_nl, " " | strip | truncate: 140 | escape %}
+    <a class="ig-post" href="{{ post.permalink }}" target="_blank" rel="noopener">
+      <img src="{{ post.image | relative_url }}" alt="{% if caption != '' %}{{ caption }}{% else %}Instagram post by @{{ include.account }}{% endif %}" loading="lazy">
+      {% if post.type == "VIDEO" %}<span class="ig-badge" aria-label="Video"><i class="fas fa-play"></i></span>
+      {% elsif post.type == "CAROUSEL_ALBUM" %}<span class="ig-badge" aria-label="Multiple images"><i class="fas fa-clone"></i></span>{% endif %}
+      {% if caption != "" %}<span class="ig-caption">{{ caption }}</span>{% endif %}
+    </a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="ig-empty">Posts will appear here soon. In the meantime, see them on <a href="{{ ig_profile }}" target="_blank" rel="noopener">Instagram</a>.</p>
+{% endif %}
+
+<p><a class="project-link" href="{{ ig_profile }}" target="_blank" rel="noopener">Follow @{{ include.account }} on Instagram →</a></p>

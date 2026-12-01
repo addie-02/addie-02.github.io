@@ -1,0 +1,51 @@
+# Fetches the latest Instagram posts for each account once a day and commits
+# them into the repo (_data/instagram/*.json + images/instagram/*/).
+# Setup guide: INSTAGRAM_SETUP.md
+name: Sync Instagram feeds
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # daily at 06:17 UTC
+  workflow_dispatch:        # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write           # needed to commit the updated feed
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: pip install --quiet "pillow>=10,<12"
+
+      - name: Fetch @behindtheresearch
+        env:
+          IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN_BEHINDTHERESEARCH }}
+        run: python .github/scripts/fetch_instagram.py --account behindtheresearch
+
+      - name: Fetch @phdyourway
+        env:
+          IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN_PHDYOURWAY }}
+        run: python .github/scripts/fetch_instagram.py --account phdyourway
+
+      - name: Commit changes (if any)
+        run: |
+          git add _data/instagram images/instagram 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No new posts."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Instagram feeds"
+          git push

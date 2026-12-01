@@ -196,6 +196,8 @@ exclude:
   - package.json*
   - Rakefile
   - README
+  - README.md
+  - INSTAGRAM_SETUP.md
   - tmp
   - vendor
 keep_files:
