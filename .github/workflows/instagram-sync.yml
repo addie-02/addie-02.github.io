@@ -19,21 +19,27 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
       - name: Install Pillow
         run: pip install --quiet "pillow>=10,<12"
 
+      # continue-on-error lets one account's posts be saved even if the other
+      # fails; the last step still marks the run as failed so you notice.
       - name: Fetch @behindtheresearch
+        id: behindtheresearch
+        continue-on-error: true
         env:
           IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN_BEHINDTHERESEARCH }}
         run: python .github/scripts/fetch_instagram.py --account behindtheresearch
 
       - name: Fetch @phdyourway
+        id: phdyourway
+        continue-on-error: true
         env:
           IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN_PHDYOURWAY }}
         run: python .github/scripts/fetch_instagram.py --account phdyourway
@@ -49,3 +55,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update Instagram feeds"
           git push
+
+      - name: Report failed accounts
+        if: steps.behindtheresearch.outcome == 'failure' || steps.phdyourway.outcome == 'failure'
+        run: |
+          echo "::error::One or more accounts failed to sync - see the annotations above for the reason."
+          exit 1

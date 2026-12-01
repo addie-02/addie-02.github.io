@@ -55,7 +55,7 @@ def api_get(url: str) -> dict:
             msg = f"{detail.get('code')} {detail.get('type')}: {detail.get('message')}"
         except Exception:
             msg = f"HTTP {err.code}"
-        sys.exit(f"Instagram API error: {msg}")
+        sys.exit(f"::error::Instagram API error: {msg}")
 
 
 def fetch_media(token: str, account: str, count: int) -> list:
@@ -70,7 +70,7 @@ def fetch_media(token: str, account: str, count: int) -> list:
     match = next((a for a in accounts if a.get("username", "").lower() == account.lower()), None)
     if not match:
         names = ", ".join("@" + a.get("username", "?") for a in accounts) or "none"
-        sys.exit(f"This token can't see @{account} (accounts it can see: {names}). "
+        sys.exit(f"::error::This token can't see @{account} (accounts it can see: {names}). "
                  "Assign the account to the token's configuration in the App Dashboard.")
     return api_get(f"{FACEBOOK_ROOT}/{match['id']}/media?{media_query}").get("data", [])
 
