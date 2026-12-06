@@ -162,7 +162,16 @@ With $$\bar{t} = 1.5$$ and $$\bar{y} = 1.875$$: the deviations $$t_i - \bar{t}$$
 
 <details class="dropdown-box" markdown="1">
 <summary>Why is this a minimum?</summary>
-With $$n = 4$$ data points, $$S_{aa} = 2n > 0$$, $$S_{bb} = 2\sum t_i^2$$ and $$S_{ab} = 2\sum t_i$$, so $$D = 4n\sum t_i^2 - 4\left(\sum t_i\right)^2 = 4n\sum(t_i - \bar{t})^2 > 0$$. By Theorem 8.5 the critical point is a local minimum; since $$S$$ is a quadratic bowl, it is also the global minimum.
+With $$n = 4$$ data points, $$S_{aa} = 2n > 0$$, $$S_{bb} = 2\sum t_i^2$$ and $$S_{ab} = 2\sum t_i$$, so
+
+$$
+\begin{aligned}
+D &= 4n\sum t_i^2 - 4\left(\sum t_i\right)^2 \\
+&= 4n\sum(t_i - \bar{t})^2 > 0.
+\end{aligned}
+$$
+
+By Theorem 8.5 the critical point is a local minimum; since $$S$$ is a quadratic bowl, it is also the global minimum.
 </details>
 </div>
 

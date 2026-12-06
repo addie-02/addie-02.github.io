@@ -140,7 +140,15 @@ $$
 
 <details class="dropdown-box" markdown="1">
 <summary>Show step-by-step</summary>
-Take $$u = \ln x$$ and $$v' = 1$$, so $$u' = 1/x$$ and $$v = x$$. Then \eqref{eq:parts} gives $$x\ln x - \int x\cdot\tfrac{1}{x}\,dx = x\ln x - x + C$$.
+Take $$u = \ln x$$ and $$v' = 1$$, so $$u' = 1/x$$ and $$v = x$$. Then \eqref{eq:parts} gives
+
+$$
+\begin{aligned}
+&x\ln x - \int x\cdot\frac{1}{x}\,dx \\
+&\qquad = x\ln x - x + C.
+\end{aligned}
+$$
+
 </details>
 </div>
 
@@ -209,7 +217,16 @@ $$
 
 <details class="dropdown-box" markdown="1">
 <summary>Show step-by-step</summary>
-Theorem 5.7 gives the form $$\dfrac{A_1}{x} + \dfrac{A_2}{x^2} + \dfrac{B}{x + 1}$$, so $$1 = A_1x(x + 1) + A_2(x + 1) + Bx^2$$. Setting $$x = 0$$ gives $$A_2 = 1$$; $$x = -1$$ gives $$B = 1$$; comparing coefficients of $$x^2$$ gives $$A_1 + B = 0$$, so $$A_1 = -1$$.
+Theorem 5.7 gives the form $$\dfrac{A_1}{x} + \dfrac{A_2}{x^2} + \dfrac{B}{x + 1}$$, so
+
+$$
+\begin{aligned}
+1 &= A_1x(x + 1) + A_2(x + 1) \\
+&\quad + Bx^2.
+\end{aligned}
+$$
+
+Setting $$x = 0$$ gives $$A_2 = 1$$; $$x = -1$$ gives $$B = 1$$; comparing coefficients of $$x^2$$ gives $$A_1 + B = 0$$, so $$A_1 = -1$$.
 
 Check by recombining: $$-x(x + 1) + (x + 1) + x^2 = 1$$.
 </details>
@@ -281,7 +298,16 @@ Evaluate $$\displaystyle\int_1^2\frac{dx}{x(x + 1)}$$.
 
 <details class="dropdown-box" markdown="1">
 <summary>Show solution</summary>
-$$\dfrac{1}{x(x + 1)} = \dfrac{1}{x} - \dfrac{1}{x + 1}$$, so the integral is $$\big[\ln x - \ln(x + 1)\big]_1^2 = (\ln 2 - \ln 3) - (0 - \ln 2) = \ln\dfrac{4}{3}$$.
+$$\dfrac{1}{x(x + 1)} = \dfrac{1}{x} - \dfrac{1}{x + 1}$$, so the integral is
+
+$$
+\begin{aligned}
+&\big[\ln x - \ln(x + 1)\big]_1^2 \\
+&\quad = (\ln 2 - \ln 3) - (0 - \ln 2) \\
+&\quad = \ln\frac{4}{3}.
+\end{aligned}
+$$
+
 </details>
 </div>
 

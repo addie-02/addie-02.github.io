@@ -56,7 +56,16 @@ Integrating in the other order, $$\int_0^1\int_0^2 xy^2\,dx\,dy = \int_0^1 2y^2\
 
 <div class="theorem-box" markdown="1">
 <span class="box-title">Theorem 9.4 (Regions Between Curves)</span>
-If $$R = \{(x, y) : a \le x \le b,\ g_1(x) \le y \le g_2(x)\}$$ with $$g_1, g_2$$ continuous, and $$f$$ is continuous on $$R$$, then
+Let $$g_1, g_2$$ be continuous and let $$f$$ be continuous on the region
+
+$$
+\begin{aligned}
+R = \{(x, y) :{} & a \le x \le b, \\
+& g_1(x) \le y \le g_2(x)\}.
+\end{aligned}
+$$
+
+Then
 
 $$
 \iint_R f\,dA = \int_a^b\int_{g_1(x)}^{g_2(x)} f(x, y)\,dy\,dx.
@@ -236,7 +245,15 @@ If $$m = c_0/4$$ is the lowest concentration that kills the bacteria, one-eighth
 
 <details class="dropdown-box" markdown="1">
 <summary>Show step-by-step</summary>
-By the Remark above, the total is $$\int_0^R \dfrac{c_0\rho^2}{R^2}\,4\pi\rho^2\,d\rho = \dfrac{4\pi c_0}{R^2}\cdot\dfrac{R^5}{5} = \dfrac{4\pi c_0R^3}{5}$$.
+By the Remark above, the total is
+
+$$
+\begin{aligned}
+&\int_0^R \frac{c_0\rho^2}{R^2}\,4\pi\rho^2\,d\rho \\
+&\quad = \frac{4\pi c_0}{R^2}\cdot\frac{R^5}{5} = \frac{4\pi c_0R^3}{5}.
+\end{aligned}
+$$
+
 
 Dividing by the volume $$\tfrac43\pi R^3$$ (Example 9.12) gives the average $$\tfrac35 c_0$$.
 
@@ -293,7 +310,16 @@ A ball of radius $$R$$ has density $$\mu(\rho) = \mu_0\left(1 - \rho/R\right)$$,
 
 <details class="dropdown-box" markdown="1">
 <summary>Show solution</summary>
-$$\displaystyle\int_0^R \mu_0\left(1 - \frac{\rho}{R}\right)4\pi\rho^2\,d\rho = 4\pi\mu_0\left(\frac{R^3}{3} - \frac{R^3}{4}\right) = \frac{\pi\mu_0R^3}{3}$$.
+The mass is
+
+$$
+\begin{aligned}
+&\int_0^R \mu_0\left(1 - \frac{\rho}{R}\right)4\pi\rho^2\,d\rho \\
+&\quad = 4\pi\mu_0\left(\frac{R^3}{3} - \frac{R^3}{4}\right) \\
+&\quad = \frac{\pi\mu_0R^3}{3}.
+\end{aligned}
+$$
+
 </details>
 </div>
 

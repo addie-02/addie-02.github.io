@@ -280,7 +280,17 @@ Let $$z = x^2 + y^2$$ with $$x = \cos t$$ and $$y = 2\sin t$$. Find $$dz/dt$$ us
 
 <details class="dropdown-box" markdown="1">
 <summary>Show solution</summary>
-$$\dfrac{dz}{dt} = 2x(-\sin t) + 2y(2\cos t) = -2\sin t\cos t + 8\sin t\cos t = 6\sin t\cos t$$. Directly, $$z = \cos^2 t + 4\sin^2 t = 1 + 3\sin^2 t$$, so $$dz/dt = 6\sin t\cos t$$.
+By Theorem 7.6,
+
+$$
+\begin{aligned}
+\frac{dz}{dt} &= 2x(-\sin t) + 2y(2\cos t) \\
+&= -2\sin t\cos t + 8\sin t\cos t \\
+&= 6\sin t\cos t.
+\end{aligned}
+$$
+
+Directly, $$z = \cos^2 t + 4\sin^2 t = 1 + 3\sin^2 t$$, so $$dz/dt = 6\sin t\cos t$$.
 </details>
 </div>
 

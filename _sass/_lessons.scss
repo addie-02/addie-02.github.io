@@ -13,6 +13,10 @@
     overflow-x: auto;
     overflow-y: hidden;
     max-width: 100%;
+    /* MathJax sets an inline min-width on numbered (\label/tagged) equations,
+       which beats max-width and pushes them out of the column. Override it so
+       wide numbered equations scroll inside the box like unnumbered ones. */
+    min-width: 0 !important;
   }
 
   table {
