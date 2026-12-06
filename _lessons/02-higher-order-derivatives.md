@@ -2,7 +2,7 @@
 title: "Higher-Order Derivatives"
 collection: lessons
 permalink: /lessons/higher-order-derivatives/
-chapter: "1. Foundations of Calculus"
+chapter: "01. Foundations of Calculus"
 chapter_order: 1
 lesson_order: 2
 excerpt: "Second and higher derivatives, notation, and the Leibniz rule."

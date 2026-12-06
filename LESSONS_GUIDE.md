@@ -9,6 +9,11 @@ The two existing lessons are reference implementations — read them first:
 - `_lessons/01-derivatives.md` – every component in use (figure, all box types, dropdowns)
 - `_lessons/02-higher-order-derivatives.md` – a shorter lesson
 
+The course plan (chapter list, every lesson's slug and outline, and detailed plans ready
+to implement) lives in `_lesson_plans/` – start from `_lesson_plans/00-course-plan.md`.
+Jekyll ignores folders starting with `_` unless they are collections, so these files are
+never published.
+
 ---
 
 ## 1. Workflow checklist
@@ -53,7 +58,7 @@ the first number in every box title in that lesson (section 4).
 title: "Taylor Series"                       # page title, Title Case
 collection: lessons
 permalink: /lessons/taylor-series/           # /lessons/<slug>/ – lowercase, hyphens, trailing slash
-chapter: "1. Foundations of Calculus"        # "<chapter number>. <Chapter Name>"
+chapter: "01. Foundations of Calculus"       # "<two-digit chapter number>. <Chapter Name>"
 chapter_order: 1                             # same number as in `chapter`
 lesson_order: 3                              # position within the chapter: 1, 2, 3, ...
 excerpt: "Approximating functions by polynomials, remainder terms, and common series."
@@ -61,12 +66,32 @@ excerpt: "Approximating functions by polynomials, remainder terms, and common se
 ```
 
 - `chapter` must be **character-for-character identical** in every lesson of that chapter –
-  lessons are grouped by this exact string. A typo creates a second chapter.
+  lessons are grouped by this exact string. A typo creates a second chapter. Copy it from
+  the table below.
+- The chapter number is always **two digits** (`01.` … `11.`), so chapter names also sort
+  correctly anywhere they are sorted as text. `chapter_order` is the same number without
+  the leading zero (`chapter: "05. Partial Differential Equations"`, `chapter_order: 5`).
 - `chapter_order` sets the order of chapters on the Teaching page; `lesson_order` sets the
   order inside a chapter. Both are whole numbers.
 - `excerpt` is one sentence (≤ ~120 characters) listing what the lesson covers; it is shown
   next to the link on the Teaching page. No maths in the excerpt.
 - Don't add `layout`, `author_profile` etc. – defaults in `_config.yml` handle them.
+
+### Chapter strings
+
+| `chapter_order` | `chapter` |
+| --- | --- |
+| 1 | `"01. Foundations of Calculus"` |
+| 2 | `"02. Multivariable Calculus"` |
+| 3 | `"03. First-Order ODEs"` |
+| 4 | `"04. Linear Equations and Linear Systems"` |
+| 5 | `"05. Partial Differential Equations"` |
+| 6 | `"06. Nonlinear Dynamics"` |
+| 7 | `"07. Population Ecology"` |
+| 8 | `"08. Epidemiology"` |
+| 9 | `"09. Pharmacology and Drug Resistance"` |
+| 10 | `"10. Stochastic, Spatial and Agent-Based Models"` |
+| 11 | `"11. Fractional-Order Models"` |
 
 ---
 
@@ -161,7 +186,9 @@ near $$a$$ the polynomial is an excellent approximation.
 </div>
 ```
 
-A proof goes in a dropdown inside the theorem box (section 5.5) titled `Proof`.
+A proof goes in a dropdown inside the theorem box (section 5.5) titled `Proof` – or
+`Sketch proof` when it gives the idea rather than full rigour, which is the house default.
+Where a full proof needs analysis beyond the course, say so in one line inside the dropdown.
 
 ### 5.3 Example and Exercise (orange bar)
 
@@ -245,6 +272,50 @@ Normal Markdown tables work, including maths in cells (use `$$…$$`):
 | 0 | $$\sin x$$ |
 | 1 | $$\cos x$$ |
 ```
+
+### 5.9 Python code
+
+Code shows how a result is computed or checked numerically (solving an ODE, plotting a
+phase portrait, running a Gillespie simulation). It supports the maths; it never replaces
+a derivation.
+
+Put code in a dropdown whose summary starts with `Python:`, so readers who don't code can
+skip it. Use a fenced block with the language named:
+
+````markdown
+<details class="dropdown-box" markdown="1">
+<summary>Python: solve the logistic equation numerically</summary>
+
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+
+r, K = 1.0, 100.0
+
+def logistic(t, N):
+    return r * N * (1 - N / K)
+
+sol = solve_ivp(logistic, (0, 10), [5.0], dense_output=True)
+print(sol.y[0, -1])  # close to K = 100
+```
+
+The final value is close to $$K$$, as Theorem 12.4 predicts.
+</details>
+````
+
+Rules:
+
+- The fences (```` ```python ```` and ```` ``` ````) start at **column 0**, with a blank
+  line before and after the block. Indentation *inside* the fence is fine – it is the only
+  place indentation is allowed.
+- Standard scientific stack only: `numpy`, `scipy`, `matplotlib`. Each block runs on its
+  own (repeat imports rather than relying on an earlier block).
+- Short: aim for under 25 lines. Name variables after the maths (`r`, `K`, `N0`, `beta`,
+  `gamma`) and use the parameter values from the lesson's own example.
+- Say in one sentence after the block what the output shows and which result it checks.
+- Python's `{{` or `{%` (e.g. in some f-strings or dict literals) is read by Liquid and
+  breaks the page. Avoid them, or wrap the whole block in `{% raw %}` … `{% endraw %}`.
+- Plot code in a lesson uses the palette in section 7 and must not write files.
 
 ---
 
@@ -391,7 +462,7 @@ Copy to `_lessons/NN-slug.md` and replace everything in `<…>`.
 title: "<Lesson Title>"
 collection: lessons
 permalink: /lessons/<slug>/
-chapter: "<C>. <Chapter Name>"
+chapter: "<CC>. <Chapter Name>"
 chapter_order: <C>
 lesson_order: <position in chapter>
 excerpt: "<One sentence: what this lesson covers.>"
@@ -466,7 +537,7 @@ draft should include, per lesson:
 - every definition / theorem / example / exercise / remark, marked with its type, so it
   can be placed in the right box and numbered;
 - which equations are referred to later (these get `\label`s);
-- what goes in dropdowns (derivations, proofs, solutions);
+- what goes in dropdowns (derivations, sketch proofs, solutions, Python);
 - each figure: what it shows, the curves/colours, and alt text – or the Matplotlib code;
 - maths written in LaTeX. Any delimiters are fine in the draft; they are converted to
   this guide's rules on implementation.

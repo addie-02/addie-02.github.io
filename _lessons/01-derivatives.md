@@ -2,7 +2,7 @@
 title: "The Derivative"
 collection: lessons
 permalink: /lessons/derivatives/
-chapter: "1. Foundations of Calculus"
+chapter: "01. Foundations of Calculus"
 chapter_order: 1
 lesson_order: 1
 excerpt: "Definitions, geometric interpretation, and standard differentiation rules."
