@@ -5,7 +5,7 @@ models, ending at research-level drug resistance, spatial PKPD and fractional mo
 
 - **Implementation rules:** `LESSONS_GUIDE.md`. Every lesson file follows it exactly.
 - **Detailed plans** (ready to implement, in the format of guide section 11):
-  `01-foundations-of-calculus.md` (Lessons 03–05), `02-multivariable-calculus.md`
+  `01-foundations-of-calculus.md` (Lessons 03–05, now written), `02-multivariable-calculus.md`
   (Lessons 06–10). Later chapters get a detailed plan file before they are written.
 - **House defaults for every lesson:** motivation from mathematical biology; every
   formal statement in a numbered box with a one- or two-sentence intuition; proofs as
@@ -51,9 +51,9 @@ models, ending at research-level drug resistance, spatial PKPD and fractional mo
 | --- | --- | --- | --- | --- |
 | 01 | The Derivative | `derivatives` | Definitions, geometric interpretation, and standard differentiation rules. | written |
 | 02 | Higher-Order Derivatives | `higher-order-derivatives` | Second and higher derivatives, notation, and the Leibniz rule. | written |
-| 03 | Taylor Series | `taylor-series` | Approximating functions by polynomials, the remainder term, and the standard series. | detailed plan |
-| 04 | Integration and the Fundamental Theorem | `integration` | Riemann sums, definite and indefinite integrals, and the Fundamental Theorem of Calculus. | detailed plan |
-| 05 | Techniques of Integration | `integration-techniques` | Substitution, integration by parts and partial fractions. | detailed plan |
+| 03 | Taylor Series | `taylor-series` | Approximating functions by polynomials, the remainder term, and the standard series. | written |
+| 04 | Integration and the Fundamental Theorem | `integration` | Riemann sums, definite and indefinite integrals, and the Fundamental Theorem of Calculus. | written |
+| 05 | Techniques of Integration | `integration-techniques` | Substitution, integration by parts and partial fractions. | written |
 
 ## 02. Multivariable Calculus
 
