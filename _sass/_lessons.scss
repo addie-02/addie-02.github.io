@@ -230,6 +230,7 @@ details.dropdown-box[open] summary {
 
   img {
     width: 100%;
+    height: auto; /* the width/height attributes only reserve space; keep the aspect ratio */
     border-radius: 10px;
     display: block;
   }
@@ -366,4 +367,98 @@ details.dropdown-box[open] summary {
 
 .ig-empty {
   font-style: italic;
+}
+
+/* ==========================================================================
+   LESSON PAGER (previous / next lesson; _includes/lesson-pager.html)
+   ========================================================================== */
+
+.lesson-pager {
+  display: flex;
+
+  .pagination--pager {
+    float: none;
+    flex: 1 1 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2em;
+    padding: 0.9em 1.25em;
+  }
+
+  .pagination--pager:last-child { text-align: right; }
+  .pagination--pager:first-child { text-align: left; }
+
+  .lesson-pager__dir {
+    font-size: $type-size-7;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--global-text-color-light);
+  }
+
+  .lesson-pager__title {
+    color: var(--global-link-color);
+    font-weight: bold;
+  }
+
+  .pagination--pager:hover .lesson-pager__title {
+    color: var(--global-link-color-hover);
+  }
+}
+
+/* ==========================================================================
+   LESSON FIGURES IN DARK MODE
+   The figures are matplotlib SVGs drawn on white. On the dark theme give them a
+   padded, rounded white card so they read as deliberate panels, not glare.
+   ========================================================================== */
+
+html[data-theme="dark"] .page__content {
+  .figure-with-text img,
+  p > img[src*="/images/lessons/"] {
+    background: #fff;
+    padding: 0.5em;
+    border-radius: $border-radius;
+    box-shadow: 0 0 0 1px var(--global-border-color);
+  }
+}
+
+/* ==========================================================================
+   PRINT (lessons are often printed or saved as PDF)
+   Drops the site chrome and keeps boxes and equations whole on the page.
+   ========================================================================== */
+
+@media print {
+  .masthead,
+  .sidebar,
+  .page__footer,
+  .page__share,
+  .page__related,
+  .pagination,
+  .lesson-nav,
+  #theme-toggle,
+  .page__meta {
+    display: none !important;
+  }
+
+  .page,
+  #main,
+  .page__inner-wrap {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+  }
+
+  .theorem-box, .definition-box, .example-box, .remark-box,
+  details.dropdown-box, .figure-with-text, figure, img, table,
+  mjx-container[display="true"] {
+    break-inside: avoid;
+  }
+
+  h1, h2, h3, h4 { break-after: avoid; }
+
+  /* print equations in full rather than in a scroll box */
+  mjx-container[display="true"] { overflow: visible !important; }
+
+  a { color: inherit !important; text-decoration: underline; }
 }

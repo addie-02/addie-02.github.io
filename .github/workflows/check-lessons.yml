@@ -1,0 +1,31 @@
+# Runs the lecture-note checker (.github/scripts/check_lessons.py, rules from
+# LESSONS_GUIDE.md) whenever lessons or the checker change, so a malformed lesson is
+# caught before it reaches the live site. Standard-library Python only; no Jekyll build.
+name: Check lessons
+
+on:
+  push:
+    paths:
+      - "_lessons/**"
+      - ".github/scripts/check_lessons.py"
+      - ".github/workflows/check-lessons.yml"
+  pull_request:
+    paths:
+      - "_lessons/**"
+      - ".github/scripts/check_lessons.py"
+      - ".github/workflows/check-lessons.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check lesson files
+        run: python .github/scripts/check_lessons.py

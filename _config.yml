@@ -7,12 +7,12 @@
 # server process.
 
 # Basic Site Settings
-locale                   : "en-UK"
+locale                   : "en-GB"
 site_theme               : "air" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
 title                    : "Addie Baker"
 title_separator          : "-"
 name                     : &name "Addie Baker"
-description              : &description "Addie Baker's academic portfolio"   # Update this with a general description of your site, this is the default if not overridden by a page
+description              : &description "Addie Baker, PhD student in mathematical biology at the University of Bath (SAMBa): research, lecture notes and outreach."   # Default page description, used in search results and link previews
 custom_link1_url         : "https://linktr.ee/phdyourway"
 custom_link1_label       : "PhDYourWay"
 custom_link2_url         : "https://linktr.ee/behindtheresearch"
@@ -24,7 +24,7 @@ repository               : "addie-02/addie-02.github.io"
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
-  avatar           : "headshot.JPG"
+  avatar           : "headshot-480.webp"   # 480px copy of headshot.JPG (shown at ~200px; the original is 1 MB)
   name             : "Addie Baker"
   pronouns         : "(They/Them)"
   bio              : >
@@ -73,7 +73,7 @@ author:
   keybase          : # Username
   instagram        : "bakeraddie95"
   lastfm           : # Username
-  linkedin         : # Username
+  linkedin         : "addie-baker-7b7195453"
   mastodon         : # URL
   medium           : # URL
   pinterest        : # Username
@@ -132,7 +132,13 @@ staticman:
         format           : "iso8601" # "iso8601" (default), "timestamp-seconds", "timestamp-milliseconds"
 atom_feed:
   hide                   : false     # change to true to hide the RSS feed in the footer
-  path                   : # blank (default) uses feed.xml
+  path                   : "/feed/lessons.xml" # the site has no blog posts, so the footer feed link points at new lessons
+
+# jekyll-feed: also publish a feed of the lecture notes (readers get each new lesson)
+feed:
+  collections:
+    lessons:
+      path: "/feed/lessons.xml"
 
 
 # SEO Related
@@ -149,14 +155,17 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 :  # Social media default site image
+og_image                 : "headshot-social.jpg" # Image shown in link previews (LinkedIn, Slack, etc.), in /images/
 og_description           :  # Social media default site image description
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
-  type                   : # Person or Organization (defaults to Person)
+  type                   : Person
   name                   : # If the user or organization name differs from the site's name
-  links: # An array of links to social media profiles
+  links: # Your profiles, so search engines link them to this site
+    - "https://github.com/addie-02"
+    - "https://www.linkedin.com/in/addie-baker-7b7195453"
+    - "https://instagram.com/bakeraddie95"
 
 
 # Analytics

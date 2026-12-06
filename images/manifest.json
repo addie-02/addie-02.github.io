@@ -1,5 +1,8 @@
 {
-	"name": "OOjs UI icon academic-progressive",
+	"name": "Addie Baker",
+	"short_name": "Addie Baker",
+	"theme_color": "#00adb5",
+	"background_color": "#ffffff",
 	"icons": [
 		{
 			"src": "/images/favicon-192x192.png",

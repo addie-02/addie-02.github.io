@@ -1,0 +1,43 @@
+{% comment %}
+  Previous / next links at the foot of a lesson, in the same order as the sidebar
+  (chapter_order, then lesson_order), labelled with the lesson number and title.
+{% endcomment %}
+{% assign ordered = "" | split: "" %}
+{% assign chapters = site.lessons | sort: "chapter_order" | group_by: "chapter" %}
+{% for chapter in chapters %}
+  {% assign sorted_lessons = chapter.items | sort: "lesson_order" %}
+  {% for lesson in sorted_lessons %}{% assign ordered = ordered | push: lesson %}{% endfor %}
+{% endfor %}
+{% assign prev_lesson = nil %}
+{% assign next_lesson = nil %}
+{% for lesson in ordered %}
+  {% if lesson.url == page.url %}
+    {% assign i_prev = forloop.index0 | minus: 1 %}
+    {% if i_prev >= 0 %}{% assign prev_lesson = ordered[i_prev] %}{% endif %}
+    {% assign next_lesson = ordered[forloop.index] %}
+  {% endif %}
+{% endfor %}
+<nav class="pagination lesson-pager" aria-label="Previous and next lesson">
+  {% if prev_lesson %}
+    <a href="{{ prev_lesson.url | relative_url }}" class="pagination--pager" rel="prev">
+      <span class="lesson-pager__dir">&larr; Previous</span>
+      <span class="lesson-pager__title">{{ prev_lesson.slug | split: "-" | first }}. {{ prev_lesson.title }}</span>
+    </a>
+  {% else %}
+    <a href="{{ '/teaching/' | relative_url }}" class="pagination--pager">
+      <span class="lesson-pager__dir">&larr; Back</span>
+      <span class="lesson-pager__title">Lecture Notes</span>
+    </a>
+  {% endif %}
+  {% if next_lesson %}
+    <a href="{{ next_lesson.url | relative_url }}" class="pagination--pager" rel="next">
+      <span class="lesson-pager__dir">Next &rarr;</span>
+      <span class="lesson-pager__title">{{ next_lesson.slug | split: "-" | first }}. {{ next_lesson.title }}</span>
+    </a>
+  {% else %}
+    <a href="{{ '/teaching/' | relative_url }}" class="pagination--pager">
+      <span class="lesson-pager__dir">Finished &rarr;</span>
+      <span class="lesson-pager__title">Lecture Notes</span>
+    </a>
+  {% endif %}
+</nav>

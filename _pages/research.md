@@ -8,7 +8,10 @@ permalink: /research/
 ---
 <div class="project-entry">
   <div class="project-media">
-    <img src="{{ site.baseurl }}/images/projects/bee_abm_animation_orchard.gif" alt="Bee ABM simulation output">
+    <picture>
+      <source srcset="{{ site.baseurl }}/images/projects/bee_abm_animation_orchard.webp" type="image/webp">
+      <img src="{{ site.baseurl }}/images/projects/bee_abm_animation_orchard.gif" alt="Bee ABM simulation output" width="900" height="900" loading="lazy" decoding="async">
+    </picture>
   </div>
   <div class="project-text">
     <h3>Bee Foraging Agent-Based Model (WIP)</h3>
@@ -19,7 +22,7 @@ permalink: /research/
 
 <div class="project-entry">
   <div class="project-media">
-    <img src="{{ site.baseurl }}/images/projects/predictions.gif" alt="FDA electricity demand forecast">
+    <img src="{{ site.baseurl }}/images/projects/predictions.gif" alt="FDA electricity demand forecast" width="1500" height="600" loading="lazy" decoding="async">
   </div>
   <div class="project-text">
     <h3>National Grid: Function-on-Function Electricity Demand Forecasting (WIP)</h3>
@@ -30,12 +33,12 @@ permalink: /research/
 
 <div class="project-entry">
   <div class="project-media">
-    <img src="{{ site.baseurl }}/images/projects/placeholder.svg" alt="Figure coming soon">
+    <img src="{{ site.baseurl }}/images/projects/placeholder.svg" alt="Figure coming soon" loading="lazy">
   </div>
   <div class="project-text">
     <h3>Adaptive Therapy: Resistance Formation Modelling</h3>
     <p>Extension of a Lotka-Volterra competition model (Gallagher et al., 2025) with a drug-concentration-dependent resistance formation function λ(D; c), PK drug decay, and bactericidal death rates, comparing constant, adaptive, and threshold dosing regimes.</p>
-    <p><a class="project-link" href="https://github.com/addie-02/" target="_blank" rel="noopener">View repository →</a></p>
+    <!-- Add a "View repository →" link here (as in the projects above) once the code is public. -->
   </div>
 </div>
 
@@ -47,7 +50,7 @@ permalink: /research/
     <h3>{{ pub.title }}</h3>
     <p><em>{{ pub.venue }}</em>, {{ pub.date | date: "%Y" }}</p>
     <p>{{ pub.excerpt }}</p>
-    <p><a href="{{ pub.paperurl }}" target="_blank">Full paper →</a></p>
+    {% if pub.paperurl %}<p><a href="{{ pub.paperurl }}" target="_blank" rel="noopener">Full paper →</a></p>{% endif %}
   </div>
 {% endfor %}
 
