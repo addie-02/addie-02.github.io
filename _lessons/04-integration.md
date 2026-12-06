@@ -71,10 +71,18 @@ using the standard formula for the sum of squares. As $$n \to \infty$$ this tend
 <span class="box-title">Theorem 4.3 (Properties of the Definite Integral)</span>
 For integrable $$f, g$$ and constants $$\alpha, \beta$$:
 
-1. $$\displaystyle\int_a^b \left[\alpha f(x) + \beta g(x)\right]dx = \alpha\int_a^b f(x)\,dx + \beta\int_a^b g(x)\,dx$$;
-2. $$\displaystyle\int_a^b f(x)\,dx + \int_b^c f(x)\,dx = \int_a^c f(x)\,dx$$;
-3. $$\displaystyle\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx$$;
-4. if $$f(x) \le g(x)$$ on $$[a, b]$$, then $$\displaystyle\int_a^b f(x)\,dx \le \int_a^b g(x)\,dx$$.
+
+$$
+\begin{aligned}
+&\text{1.} \quad \int_a^b \left[\alpha f(x) + \beta g(x)\right]dx \\
+&\qquad = \alpha\int_a^b f(x)\,dx + \beta\int_a^b g(x)\,dx; \\[6pt]
+&\text{2.} \quad \int_a^b f(x)\,dx + \int_b^c f(x)\,dx \\
+&\qquad = \int_a^c f(x)\,dx; \\[6pt]
+&\text{3.} \quad \int_b^a f(x)\,dx = -\int_a^b f(x)\,dx; \\[6pt]
+&\text{4.} \quad \text{if } f(x) \le g(x) \text{ on } [a, b], \text{ then} \\
+&\qquad \int_a^b f(x)\,dx \le \int_a^b g(x)\,dx.
+\end{aligned}
+$$
 
 Each property holds for every Riemann sum, so it survives the limit in \eqref{eq:riemann}.
 </div>
@@ -190,7 +198,16 @@ Moving either limit changes the area at a rate equal to the height of the curve 
 
 <details class="dropdown-box" markdown="1">
 <summary>Sketch proof</summary>
-With $$F' = f$$, \eqref{eq:ftc2} gives $$\int_{\alpha(x)}^{\beta(x)} f(u)\,du = F(\beta(x)) - F(\alpha(x))$$. Differentiate with the chain rule (Theorem 1.5).
+With $$F' = f$$, \eqref{eq:ftc2} gives
+
+$$
+\begin{aligned}
+\int_{\alpha(x)}^{\beta(x)} f(u)\,du &= F(\beta(x)) \\
+&\quad - F(\alpha(x)).
+\end{aligned}
+$$
+
+Differentiate with the chain rule (Theorem 1.5).
 </details>
 </div>
 
@@ -294,7 +311,17 @@ Find the average value of $$\sin t$$ on $$[0, \pi]$$, and a point $$c$$ promised
 
 <details class="dropdown-box" markdown="1">
 <summary>Show solution</summary>
-$$\bar{f} = \dfrac{1}{\pi}\int_0^{\pi}\sin t\,dt = \dfrac{1}{\pi}\left[-\cos t\right]_0^{\pi} = \dfrac{2}{\pi} \approx 0.637$$. Solving $$\sin c = 2/\pi$$ gives $$c = \arcsin(2/\pi) \approx 0.690$$ or $$c = \pi - 0.690 \approx 2.451$$.
+The average value is
+
+$$
+\begin{aligned}
+\bar{f} &= \frac{1}{\pi}\int_0^{\pi}\sin t\,dt \\
+&= \frac{1}{\pi}\left[-\cos t\right]_0^{\pi} \\
+&= \frac{2}{\pi} \approx 0.637.
+\end{aligned}
+$$
+
+Solving $$\sin c = 2/\pi$$ gives $$c = \arcsin(2/\pi) \approx 0.690$$ or $$c = \pi - 0.690 \approx 2.451$$.
 </details>
 </div>
 

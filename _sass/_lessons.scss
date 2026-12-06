@@ -13,6 +13,10 @@
     overflow-x: auto;
     overflow-y: hidden;
     max-width: 100%;
+    /* MathJax sets an inline min-width on numbered (\label/tagged) equations,
+       which beats max-width and pushes them out of the column. Override it so
+       wide numbered equations scroll inside the box like unnumbered ones. */
+    min-width: 0 !important;
   }
 
   table {
@@ -62,6 +66,127 @@ details.dropdown-box summary {
 
 details.dropdown-box[open] summary {
   margin-bottom: 0.75em;
+}
+
+/* ==========================================================================
+   LESSON NAVIGATION SIDEBAR (_includes/lesson-nav.html)
+   ========================================================================== */
+
+.sidebar--lessons {
+  /* The theme fixes the sidebar at `top: 2em` but makes it 100vh tall, so its last
+     2em hang below the window and can never be scrolled into view. With the author
+     profile above the lesson list, that hides the last lessons on short screens.
+     `&.sidebar` out-ranks the theme's `.sidebar` rule, which is loaded later. */
+  &.sidebar {
+    @media screen and (min-width: $sidebar-screen-min-width) {
+      height: calc(100vh - 2em);
+    }
+  }
+
+  .lesson-nav {
+    font-family: $sans-serif;
+    font-size: $type-size-6;
+    margin-top: 1em;
+  }
+
+  /* On wide screens a rule separates the lesson list from the author profile above it. */
+  @include breakpoint($large) {
+    .lesson-nav {
+      margin-top: 1.25em;
+      padding-top: 1em;
+      border-top: 1px solid var(--global-border-color);
+    }
+  }
+
+  /* "Lessons" toggle: shown on narrow screens, where the sidebar sits above
+     the lesson; hidden on wide screens, where the list is always open. */
+  .lesson-nav__toggle {
+    cursor: pointer;
+    padding: 0.5em 0.75em;
+    border: 1px solid var(--global-border-color);
+    border-radius: $border-radius;
+    font-weight: 600;
+    color: var(--global-base-color);
+  }
+
+  .lesson-nav[open] > .lesson-nav__toggle {
+    margin-bottom: 0.5em;
+  }
+
+  @include breakpoint($large) {
+    .lesson-nav__toggle {
+      display: none;
+    }
+  }
+
+  .lesson-nav__home {
+    display: block;
+    margin: 0.25em 0 0.75em;
+    font-family: $sans-serif-narrow;
+    font-size: $type-size-5;
+    font-weight: 700;
+    color: var(--global-text-color);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--global-base-color);
+    }
+  }
+
+  .lesson-nav__chapter {
+    margin-bottom: 0.5em;
+
+    summary {
+      cursor: pointer;
+      padding: 0.3em 0;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--global-text-color);
+    }
+  }
+
+  ol {
+    list-style: none;
+    margin: 0.25em 0 0.5em;
+    padding: 0;
+  }
+
+  /* Font size is inherited from .lesson-nav: the theme's sizes are in em, so the
+     theme's `.sidebar li` size would compound to a tiny 10px. `.lesson-nav li`
+     out-ranks that rule, which is loaded later. */
+  .lesson-nav li {
+    margin: 0;
+    font-size: inherit;
+    line-height: 1.35;
+  }
+
+  li a {
+    display: flex;
+    gap: 0.5em;
+    padding: 0.3em 0.5em;
+    border-left: 3px solid transparent;
+    border-radius: 0 $border-radius $border-radius 0;
+    color: var(--global-text-color);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--global-base-color);
+      background: rgba(128, 128, 128, 0.12);
+    }
+
+    &.active {
+      border-left-color: var(--global-base-color);
+      background: rgba(128, 128, 128, 0.12);
+      color: var(--global-base-color);
+      font-weight: 600;
+    }
+  }
+
+  .lesson-nav__num {
+    flex: 0 0 1.5em;
+    opacity: 0.65;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 /* ==========================================================================

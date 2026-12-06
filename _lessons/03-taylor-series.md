@@ -257,7 +257,15 @@ Small deviations from the carrying capacity therefore shrink exponentially at ra
 
 <details class="dropdown-box" markdown="1">
 <summary>Show step-by-step</summary>
-$$f'(N) = r\left(1 - \dfrac{2N}{K}\right)$$, so $$f'(K) = -r$$. Because $$K$$ is constant, $$\dfrac{dn}{dt} = \dfrac{dN}{dt} = f(K + n) \approx f(K) + f'(K)\,n = -rn$$, by \eqref{eq:linearisation}.
+$$f'(N) = r\left(1 - \dfrac{2N}{K}\right)$$, so $$f'(K) = -r$$. Because $$K$$ is constant, \eqref{eq:linearisation} gives
+
+$$
+\begin{aligned}
+\frac{dn}{dt} = \frac{dN}{dt} &= f(K + n) \\
+&\approx f(K) + f'(K)\,n = -rn.
+\end{aligned}
+$$
+
 </details>
 
 This calculation is *linear stability analysis*, the subject of Lesson 26.
@@ -275,7 +283,13 @@ so at low concentrations the rate is approximately proportional to $$C$$: satura
 
 <details class="dropdown-box" markdown="1">
 <summary>Show step-by-step</summary>
-Factor out $$K_m$$: $$\dfrac{VC}{K_m + C} = \dfrac{VC}{K_m}\cdot\dfrac{1}{1 + C/K_m}$$. The geometric series of Theorem 3.9 with $$x = -C/K_m$$ gives $$\dfrac{1}{1 + C/K_m} = 1 - \dfrac{C}{K_m} + \dfrac{C^2}{K_m^2} - \cdots$$, valid for $$C < K_m$$. Multiply out.
+Factor out $$K_m$$: $$\dfrac{VC}{K_m + C} = \dfrac{VC}{K_m}\cdot\dfrac{1}{1 + C/K_m}$$. The geometric series of Theorem 3.9 with $$x = -C/K_m$$ gives
+
+$$
+\frac{1}{1 + C/K_m} = 1 - \frac{C}{K_m} + \frac{C^2}{K_m^2} - \cdots,
+$$
+
+valid for $$C < K_m$$. Multiply out.
 </details>
 </div>
 
@@ -302,7 +316,25 @@ $$
 f(x \pm h) = f(x) \pm h f'(x) + \frac{h^2}{2}f''(x) \pm \frac{h^3}{6}f'''(x) + \frac{h^4}{24}f^{(4)}(x) + \cdots
 $$
 
-Subtracting the two expansions cancels the even terms: $$f(x+h) - f(x-h) = 2hf'(x) + \tfrac{h^3}{3}f'''(x) + \cdots$$; divide by $$2h$$. Adding them cancels the odd terms: $$f(x+h) + f(x-h) = 2f(x) + h^2 f''(x) + \tfrac{h^4}{12}f^{(4)}(x) + \cdots$$; rearrange and divide by $$h^2$$.
+Subtracting the two expansions cancels the even terms,
+
+$$
+\begin{aligned}
+f(x+h) - f(x-h) &= 2hf'(x) \\
+&\quad + \frac{h^3}{3}f'''(x) + \cdots,
+\end{aligned}
+$$
+
+so divide by $$2h$$. Adding them cancels the odd terms,
+
+$$
+\begin{aligned}
+f(x+h) + f(x-h) &= 2f(x) + h^2 f''(x) \\
+&\quad + \frac{h^4}{12}f^{(4)}(x) + \cdots,
+\end{aligned}
+$$
+
+so rearrange and divide by $$h^2$$.
 </details>
 </div>
 
@@ -319,7 +351,16 @@ Write down the Maclaurin series of $$\cos x$$ up to the $$x^4$$ term and use it 
 
 <details class="dropdown-box" markdown="1">
 <summary>Show solution</summary>
-From Theorem 3.9, $$\cos x \approx 1 - \dfrac{x^2}{2} + \dfrac{x^4}{24}$$. At $$x = 0.2$$: $$1 - 0.02 + 0.0000667 = 0.9800667$$. The true value is $$0.9800666\ldots$$
+From Theorem 3.9, $$\cos x \approx 1 - \dfrac{x^2}{2} + \dfrac{x^4}{24}$$. At $$x = 0.2$$,
+
+$$
+\begin{aligned}
+\cos(0.2) &\approx 1 - 0.02 + 0.0000667 \\
+&= 0.9800667.
+\end{aligned}
+$$
+
+The true value is $$0.9800666\ldots$$
 </details>
 </div>
 
