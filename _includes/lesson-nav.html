@@ -2,11 +2,12 @@
   Lesson navigation for the sidebar of lesson pages. Built from the same front matter
   as the Teaching page (chapter, chapter_order, lesson_order), so new lessons appear
   automatically. The chapter holding the current page starts open.
-  On narrow screens the whole list sits behind a "Lessons" toggle; a small script
-  opens it on wide screens, where the toggle itself is hidden.
+  On narrow screens the whole list sits behind a "Lessons" toggle. The list is rendered
+  open, so it shows on wide screens (where the toggle is hidden) even without JavaScript;
+  a small script collapses it on narrow screens.
 {% endcomment %}
 {% assign chapters = site.lessons | sort: "chapter_order" | group_by: "chapter" %}
-<details class="lesson-nav" id="lesson-nav">
+<details class="lesson-nav" id="lesson-nav" open>
   <summary class="lesson-nav__toggle">Lessons</summary>
   <nav aria-label="Lessons">
     <a class="lesson-nav__home" href="{{ '/teaching/' | relative_url }}">Lecture Notes</a>
@@ -30,21 +31,27 @@
       </details>
     {% endfor %}
   </nav>
-  {% comment %} Kept inside <details>: the theme's `.sticky > *` rule would display it as text otherwise. {% endcomment %}
+  {% comment %}
+    Kept inside <details>: the theme's `.sticky > *` rule would display it as text otherwise.
+    Use only /* */ comments and end every statement with a semicolon: in production the
+    compress layout puts the whole script on one line, where a // comment would swallow
+    the rest of it.
+  {% endcomment %}
   <script>
     (function () {
       var nav = document.getElementById("lesson-nav");
       var wide = window.matchMedia("(min-width: 925px)");
+      /* Collapse the list on narrow screens; reopen it if the window becomes wide. */
+      if (!wide.matches) { nav.open = false; }
       function sync() { if (wide.matches) { nav.open = true; } }
-      sync();
-      // The author profile sits above the list, so on short screens the current lesson
-      // can start below the bottom of the (independently scrolling) sidebar: bring it into view.
-      // Runs after load, once the profile photo has its height.
+      /* The author profile sits above the list, so on short screens the current lesson
+         can start below the bottom of the (independently scrolling) sidebar: bring it
+         into view. Runs after load, once the profile photo has its height. */
       function reveal() {
         var sidebar = nav.closest(".sidebar");
         var active = nav.querySelector("a.active");
         if (!wide.matches || !sidebar || !active) { return; }
-        // The theme's fixed sidebar can extend past the bottom of the window, so use whichever edge is higher.
+        /* The theme's fixed sidebar can extend past the bottom of the window, so use whichever edge is higher. */
         var bottom = Math.min(sidebar.getBoundingClientRect().bottom, window.innerHeight);
         var gap = active.getBoundingClientRect().bottom - bottom;
         if (gap > 0) { sidebar.scrollTop += gap + 24; }
