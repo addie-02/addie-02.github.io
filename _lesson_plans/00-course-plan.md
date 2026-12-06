@@ -6,7 +6,7 @@ models, ending at research-level drug resistance, spatial PKPD and fractional mo
 - **Implementation rules:** `LESSONS_GUIDE.md`. Every lesson file follows it exactly.
 - **Detailed plans** (ready to implement, in the format of guide section 11):
   `01-foundations-of-calculus.md` (Lessons 03–05, now written), `02-multivariable-calculus.md`
-  (Lessons 06–10). Later chapters get a detailed plan file before they are written.
+  (Lessons 06–10, now written). Later chapters get a detailed plan file before they are written.
 - **House defaults for every lesson:** motivation from mathematical biology; every
   formal statement in a numbered box with a one- or two-sentence intuition; proofs as
   `Sketch proof` dropdowns; 2–3 exercises at the end with `Show solution` dropdowns; at
@@ -59,11 +59,11 @@ models, ending at research-level drug resistance, spatial PKPD and fractional mo
 
 | N | Title | Slug | Excerpt | Status |
 | --- | --- | --- | --- | --- |
-| 06 | Functions of Several Variables | `functions-of-several-variables` | Surfaces, level curves, and polar, cylindrical and spherical coordinates. | detailed plan |
-| 07 | Partial Derivatives and the Chain Rule | `partial-derivatives` | Partial derivatives, mixed partials, the multivariable chain rule and the gradient. | detailed plan |
-| 08 | Critical Points and the Hessian | `critical-points` | Finding and classifying maxima, minima and saddle points of functions of two variables. | detailed plan |
-| 09 | Multiple Integrals and the Jacobian | `multiple-integrals` | Double and triple integrals, change of variables, and polar and spherical coordinates. | detailed plan |
-| 10 | Vector Calculus Essentials | `vector-calculus` | Vector fields, divergence, the Laplacian and the divergence theorem. | detailed plan |
+| 06 | Functions of Several Variables | `functions-of-several-variables` | Surfaces, level curves, and polar, cylindrical and spherical coordinates. | written |
+| 07 | Partial Derivatives and the Chain Rule | `partial-derivatives` | Partial derivatives, mixed partials, the multivariable chain rule and the gradient. | written |
+| 08 | Critical Points and the Hessian | `critical-points` | Finding and classifying maxima, minima and saddle points of functions of two variables. | written |
+| 09 | Multiple Integrals and the Jacobian | `multiple-integrals` | Double and triple integrals, change of variables, and polar and spherical coordinates. | written |
+| 10 | Vector Calculus Essentials | `vector-calculus` | Vector fields, divergence, the Laplacian and the divergence theorem. | written |
 
 ## 03. First-Order ODEs
 
