@@ -80,10 +80,11 @@ def check_source(path, all_permalinks, all_orders):
         if field in fm and not fm[field].isdigit():
             rep.err(1, f"front matter: {field} must be a whole number")
     chapter = fm.get("chapter", "")
-    m = re.match(r"(\d+)\. ", chapter)
+    m = re.match(r"(\d{2})\. ", chapter)
     if chapter and not m:
-        rep.err(1, 'front matter: chapter must start with its number, e.g. "2. Integration"')
-    elif m and fm.get("chapter_order", "").isdigit() and m.group(1) != fm["chapter_order"]:
+        rep.err(1, 'front matter: chapter must start with its two-digit number, '
+                   'e.g. "02. Multivariable Calculus"')
+    elif m and fm.get("chapter_order", "").isdigit() and int(m.group(1)) != int(fm["chapter_order"]):
         rep.err(1, "front matter: chapter number and chapter_order disagree")
     all_orders.setdefault((chapter, fm.get("lesson_order")), []).append(path.name)
     file_num = re.match(r"(\d+)-", path.name)
@@ -94,6 +95,8 @@ def check_source(path, all_permalinks, all_orders):
     lines = text.splitlines()
     in_display = False
     display_start = 0
+    in_fence = False            # inside a ``` fenced code block
+    fence_start = 0
     raw_html_depth = 0          # inside an element without markdown="1"
     labels = {}
     numbers = {}
@@ -101,6 +104,22 @@ def check_source(path, all_permalinks, all_orders):
         n = idx + 1
         line = lines[idx]
         stripped = line.strip()
+
+        # Fenced code blocks (Python etc.): skip all maths/indent checks inside
+        if stripped.startswith("```"):
+            if not in_fence:
+                if line != stripped:
+                    rep.err(n, "code fence must start at column 0")
+                if stripped == "```":
+                    rep.warn(n, "name the language on the opening fence, e.g. ```python")
+                fence_start = n
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            if "{{" in line or "{%" in line:
+                rep.err(n, "'{{' or '{%' in code is read by Liquid: wrap the block in "
+                           "{% raw %} ... {% endraw %}")
+            continue
 
         if stripped == "$$":
             in_display = not in_display
@@ -173,6 +192,8 @@ def check_source(path, all_permalinks, all_orders):
 
     if in_display:
         rep.err(display_start, "display math opened with $$ but never closed")
+    if in_fence:
+        rep.err(fence_start, "code fence opened with ``` but never closed")
 
     for ref in re.findall(r"\\eqref\{([^}]+)\}", text):
         if ref not in labels:
@@ -203,6 +224,8 @@ def check_site(path):
     html = built.read_text(encoding="utf-8")
     body = html[html.find("page__content"):]
     body = body[: body.find("</section>")]
+    has_fence = "```" in path.read_text(encoding="utf-8")
+    body = re.sub(r"<pre.*?</pre>", "", body, flags=re.S)  # code blocks may contain $ or |
     maths = re.findall(r"\\\((.*?)\\\)|\\\[(.*?)\\\]", body, flags=re.S)
     if any(re.search("[\u2018\u2019\u201c\u201d]", a + b) for a, b in maths):
         rep.err(0, "--site: curly quotes inside maths (an apostrophe was converted)")
@@ -212,7 +235,7 @@ def check_site(path):
         rep.err(0, "--site: a stray $ reached the page (maths not recognised)")
     if "<table" in body and "|" not in path.read_text(encoding="utf-8").split("---", 2)[2].replace("$$", ""):
         rep.err(0, "--site: an accidental table was created")
-    if "<pre" in body:
+    if "<pre" in html[html.find("page__content"):] and not has_fence:
         rep.warn(0, "--site: page contains a code block; check nothing was indented by mistake")
     return rep
 
